@@ -1,5 +1,4 @@
 using GestionMudanzas.Domain.Core;
-
 namespace GestionMudanzas.Domain.Entities
 {
     public class Empleado : BaseEntity
@@ -10,5 +9,11 @@ namespace GestionMudanzas.Domain.Entities
         public string Cargo { get; set; } = "";
         public string Estado { get; set; } = "Activo";
         public ICollection<MudanzaEmpleado> MudanzasEmpleados { get; set; } = new List<MudanzaEmpleado>();
+
+        public Empleado() { }
+        public Empleado(string nombre, string telefono, string correo, string cargo)
+        { NombreCompleto = nombre; Telefono = telefono; CorreoElectronico = correo; Cargo = cargo; }
+
+        public override string ObtenerDescripcion() => $"Empleado: {NombreCompleto} - {Cargo}";
     }
 }
