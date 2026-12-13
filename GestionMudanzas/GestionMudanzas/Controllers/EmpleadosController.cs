@@ -3,6 +3,7 @@ using GestionMudanzas.DTOs;
 using GestionMudanzas.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 
 namespace GestionMudanzas.Controllers
 {
@@ -52,9 +53,9 @@ namespace GestionMudanzas.Controllers
                 return BadRequest("El nombre es obligatorio.");
             }
 
-            if (string.IsNullOrWhiteSpace(datos.Telefono))
+            if (!Regex.IsMatch(datos.Telefono.Trim(), @"^\d{10}$"))
             {
-                return BadRequest("El teléfono es obligatorio.");
+                return BadRequest("El teléfono debe contener exactamente 10 números.");
             }
 
             if (string.IsNullOrWhiteSpace(datos.CorreoElectronico))
@@ -126,6 +127,11 @@ namespace GestionMudanzas.Controllers
             {
                 return BadRequest(
                     "Todos los campos son obligatorios.");
+            }
+
+            if (!Regex.IsMatch(datos.Telefono.Trim(), @"^\d{10}$"))
+            {
+                return BadRequest("El teléfono debe contener exactamente 10 números.");
             }
 
             if (!datos.CorreoElectronico.Contains("@") ||

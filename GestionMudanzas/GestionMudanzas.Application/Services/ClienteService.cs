@@ -3,6 +3,7 @@ using GestionMudanzas.Application.DTOs;
 using GestionMudanzas.Domain.Entities;
 using GestionMudanzas.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using System.Text.RegularExpressions;
 
 namespace GestionMudanzas.Application.Services;
 
@@ -74,7 +75,7 @@ public class ClienteService
     private static string? Validar(ClienteDTO d)
     {
         if (string.IsNullOrWhiteSpace(d.NombreCompleto)) return "El nombre es obligatorio.";
-        if (string.IsNullOrWhiteSpace(d.Telefono)) return "El teléfono es obligatorio.";
+        if (!Regex.IsMatch(d.Telefono.Trim(), @"^\d{10}$")) return "El teléfono debe contener exactamente 10 números.";
         if (string.IsNullOrWhiteSpace(d.CorreoElectronico)) return "El correo electrónico es obligatorio.";
         if (!d.CorreoElectronico.Contains('@') || !d.CorreoElectronico.Contains('.')) return "El correo electrónico no es válido.";
         if (string.IsNullOrWhiteSpace(d.Direccion)) return "La dirección es obligatoria.";
